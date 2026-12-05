@@ -75,4 +75,6 @@ A record keeps that type small and clear.
 
 **Priority: 🔴 MUST KNOW** — Records are useful for clean data models and backend DTOs.
 
-**Available as a permanent Java feature since:** Java 16.
+
+- Record: After creating an object, its components (fields) cannot be changed. In other words, a Record is immutable.
+- Class: It can be either Mutable (its data can be changed) or Immutable (its data cannot be changed).
