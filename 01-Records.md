@@ -78,3 +78,61 @@ A record keeps that type small and clear.
 
 - Record: After creating an object, its components (fields) cannot be changed. In other words, a Record is immutable.
 - Class: It can be either Mutable (its data can be changed) or Immutable (its data cannot be changed).
+
+ ```
+
+public record Student(
+
+        String name ,
+        String email ,
+        String subject ,
+        int stage ,
+        int mark ,
+        int age
+
+) {
+}
+
+
+import java.util.ArrayList;
+
+void main(){
+
+ArrayList<Student> students = new ArrayList<>();
+
+    students.add(new Student("Barham", "barham@gmail.com", "Java", 2, 95, 19));
+    students.add(new Student("Balen", "balen@gmail.com", "PostgreSQL", 1, 88, 18));
+    students.add(new Student("Ahmed", "ahmed@gmail.com", "Java", 2, 92, 20));
+    students.add(new Student("Dilan", "dilan@gmail.com", "Python", 2, 85, 19));
+    students.add(new Student("Soran", "soran@gmail.com", "Software Engineering", 3, 90, 21));
+    students.add(new Student("Karwan", "karwan@gmail.com", "Java", 4, 78, 22));
+    students.add(new Student("Aram", "aram@gmail.com", "Database", 3, 96, 20));
+    students.add(new Student("Haval", "haval@gmail.com", "Networking", 2, 82, 19));
+
+    students.sort(Comparator.comparingInt(Student::stage));
+
+
+    System.out.println("\n====================== STUDENT MANAGEMENT SYSTEM ======================\n");
+
+
+    System.out.printf("| %-10s | %-22s | %-24s | %5s | %5s | %5s |%n",
+            "NAME", "EMAIL", "SUBJECT", "STAGE", "MARK", "AGE");
+    System.out.println("+------------+------------------------+--------------------------+-------+-------+-------+");
+
+    for (Student student : students) {
+        System.out.printf("| %-10s | %-22s | %-24s | %5d | %5d | %5d |%n",
+                student.name(),
+                student.email(),
+                student.subject(),
+                student.stage(),
+                student.mark(),
+                student.age());
+    }
+
+    System.out.println("+------------+------------------------+--------------------------+-------+-------+-------+");
+
+
+
+}
+  
+ ```
