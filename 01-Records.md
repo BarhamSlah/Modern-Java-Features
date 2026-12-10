@@ -1,138 +1,118 @@
 # Records
 
-## What is a Record?
+<small>🔴 MUST KNOW</small>
 
-A **record is a shorter way to create a class whose main job is to carry data**.
+## 1. What is a Record?
 
-A normal class often needs fields, a constructor, getters, `equals()`, `hashCode()`, and `toString()`. A record gives you these automatically.
+A **record is a shorter way to create a class when the main job of that class is to hold data**.
 
-## Example — Account summary
+For example, imagine you need an object to store a student's name and mark.
 
-### Traditional class
+A normal class needs you to write several things yourself. A record lets Java create common parts for you.
 
-You would normally write several lines to create a simple data class.
-
-### Modern Java — Record
+## 2. Simple Example
 
 ```java
-import java.math.BigDecimal;
-
-public record AccountSummary(
-        String accountHolder,
-        BigDecimal balance
-) {
+public record Student(String name, int mark) {
 }
 ```
 
-Create and use it:
+This one line defines a record with two pieces of data:
+
+- `name`
+- `mark`
+
+Create an object:
 
 ```java
-AccountSummary summary =
-        new AccountSummary("Barham", new BigDecimal("250.00"));
-
-System.out.println(summary.accountHolder());
-System.out.println(summary.balance());
+Student student = new Student("Barham", 95);
 ```
 
-Notice the accessor is `accountHolder()`, not `getAccountHolder()`.
+Get its values:
 
-## What does Java create for me?
+```java
+System.out.println(student.name()); // Barham
+System.out.println(student.mark()); // 95
+```
 
-For the components in the record, Java provides:
+**Notice:** Records use `name()`, not `getName()`.
 
-- A constructor.
-- Accessor methods.
-- `equals()` and `hashCode()`.
-- `toString()`.
+## 3. What Does Java Create for Me?
 
-You do not need to write them yourself.
+Java automatically provides:
 
-## Why is it useful?
+- A constructor to create the object.
+- Accessor methods to read the values.
+- `toString()` to display the object.
+- `equals()` and `hashCode()` to compare objects.
 
-Imagine an API returns an account holder's name and balance. You need an object to carry that information, but you do not need a large class with many setters.
+You do not need to write these common parts yourself.
 
-A record keeps that type small and clear.
+## 4. Why Is It Useful?
 
-## When should I use it?
+Imagine your backend needs to send a student's name and mark to another part of the application.
 
-- **Use it:** for data carriers, value objects, and many API request/response models.
-- **Do not choose it automatically:** for objects that need a changing state, many setters, or a complex lifecycle.
-- Records are not a replacement for every class. For example, database entities often have their own requirements.
+You need a small object to carry that information. A record keeps it short and clear.
 
-## Important details
+Records are often useful for data objects, including many API request and response objects.
 
-- Record components are final: you cannot replace them after construction.
-- Records are **shallowly immutable**. If a component refers to a mutable object, that object's contents may still change.
-- A record can have methods and constructors, and it can implement an interface.
-- A record cannot extend another class.
+## 5. Record vs Class
+
+- A **class** can be designed so its data can change, or so it cannot change.
+- A **record** does not let you replace its component values after the object is created.
+
+For example, this is not allowed:
+
+```java
+Student student = new Student("Barham", 95);
+// student.mark = 100; // Not allowed
+```
+
+The record's components are final.
+
+**Small detail for later:** A record is not deeply immutable in every situation. If it holds a list, the list itself may still be changeable. You do not need to worry about this detail when learning the basic idea.
+
+## 6. A Practical Example — A List of Students
+
+```java
+import java.util.ArrayList;
+import java.util.Comparator;
+
+public record Student(String name, int stage, int mark) {
+}
+
+ArrayList<Student> students = new ArrayList<>();
+
+students.add(new Student("Barham", 2, 95));
+students.add(new Student("Balen", 1, 88));
+students.add(new Student("Ahmed", 2, 92));
+
+// Sort students by stage
+students.sort(Comparator.comparingInt(Student::stage));
+
+for (Student student : students) {
+    System.out.println(student.name() + " - " + student.stage());
+}
+```
+
+Here, the record stores each student's information. The list stores the Student objects.
+
+## 7. When Should I Use a Record?
+
+Use a record when:
+
+- The main purpose of the object is to carry data.
+- You do not need to change its component values after creation.
+- You want a small, clear data type.
+
+Use a normal class when the object needs changing data or more complex behaviour and design.
 
 ## Remember
 
 - A record is still a class.
-- Use it when the main purpose is to carry data.
+- Use it mainly to carry data.
 - Java creates common methods for you.
-- Access values with methods such as `summary.balance()`.
+- Read values with methods such as `student.name()`.
+- You cannot replace a record's component values after construction.
 
-**Priority: 🔴 MUST KNOW** — Records are useful for clean data models and backend DTOs.
-
-
-- Record: After creating an object, its components (fields) cannot be changed. In other words, a Record is immutable.
-- Class: It can be either Mutable (its data can be changed) or Immutable (its data cannot be changed).
-
- ```
-
-public record Student(
-
-        String name ,
-        String email ,
-        String subject ,
-        int stage ,
-        int mark ,
-        int age
-
-) {
-}
-
-
-import java.util.ArrayList;
-
-void main(){
-
-ArrayList<Student> students = new ArrayList<>();
-
-    students.add(new Student("Barham", "barham@gmail.com", "Java", 2, 95, 19));
-    students.add(new Student("Balen", "balen@gmail.com", "PostgreSQL", 1, 88, 18));
-    students.add(new Student("Ahmed", "ahmed@gmail.com", "Java", 2, 92, 20));
-    students.add(new Student("Dilan", "dilan@gmail.com", "Python", 2, 85, 19));
-    students.add(new Student("Soran", "soran@gmail.com", "Software Engineering", 3, 90, 21));
-    students.add(new Student("Karwan", "karwan@gmail.com", "Java", 4, 78, 22));
-    students.add(new Student("Aram", "aram@gmail.com", "Database", 3, 96, 20));
-    students.add(new Student("Haval", "haval@gmail.com", "Networking", 2, 82, 19));
-
-    students.sort(Comparator.comparingInt(Student::stage));
-
-
-    System.out.println("\n====================== STUDENT MANAGEMENT SYSTEM ======================\n");
-
-
-    System.out.printf("| %-10s | %-22s | %-24s | %5s | %5s | %5s |%n",
-            "NAME", "EMAIL", "SUBJECT", "STAGE", "MARK", "AGE");
-    System.out.println("+------------+------------------------+--------------------------+-------+-------+-------+");
-
-    for (Student student : students) {
-        System.out.printf("| %-10s | %-22s | %-24s | %5d | %5d | %5d |%n",
-                student.name(),
-                student.email(),
-                student.subject(),
-                student.stage(),
-                student.mark(),
-                student.age());
-    }
-
-    System.out.println("+------------+------------------------+--------------------------+-------+-------+-------+");
-
-
-
-}
-  
- ```
+**Available since:** Java 16.
