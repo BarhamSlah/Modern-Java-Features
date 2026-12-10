@@ -1,141 +1,119 @@
-# Lambda Expressions in Java
+# Lambda Expressions
+
+<small>🔴 MUST KNOW</small>
 
 ## 1. What Is a Lambda Expression?
 
-A **lambda expression is a short way to provide the implementation of a functional interface's single abstract method**.
+A **lambda is a shorter way to provide the implementation of a functional interface's one abstract method**.
 
-In simple words, it lets you pass behaviour (what to do) without writing a separate class or anonymous class.
+In simple words, it lets us write what a method should do without creating a separate class.
 
-A **functional interface** is an interface with exactly one abstract method.
+Before learning lambdas, remember: a functional interface has one abstract method.
 
-\`\`\`java
+## 2. A Simple Example
+
+Here is a functional interface:
+
+```java
 @FunctionalInterface
 interface Calculator {
-    int calculate(int a, int b);
+    int add(int a, int b);
 }
-\`\`\`
+```
 
-## 2. Lambda Syntax
+It says: give me two numbers, and I must return one integer.
 
-\`\`\`java
-(parameters) -> expression
-\`\`\`
+We can provide its implementation with a lambda:
 
-- **Parameters:** the input values.
-- **Arrow (->):** separates the parameters from the implementation.
-- **Expression:** what the lambda does or returns.
+```java
+Calculator calculator = (a, b) -> a + b;
 
-Example:
+int result = calculator.add(10, 5);
 
-\`\`\`java
-Calculator addition = (a, b) -> a + b;
+System.out.println(result); // 15
+```
 
-int result = addition.calculate(10, 5); // 15
-\`\`\`
+Read this part:
 
-Java understands that a and b are integers and that the lambda must return an integer because of the Calculator method.
+```java
+(a, b) -> a + b
+```
 
-## 3. Lambda vs. Anonymous Class
+- `a, b` are the input values.
+- `->` separates the inputs from the work.
+- `a + b` is what the lambda does.
 
-Before lambdas, you could use an anonymous class to provide the method implementation:
+Java knows that `a` and `b` are integers because of the `Calculator` method.
 
-\`\`\`java
-Calculator addition = new Calculator() {
+## 3. Why Use a Lambda?
+
+Without a lambda, we could create a separate class or an anonymous class to write the method.
+
+A lambda is shorter when we only need a small implementation.
+
+Both versions below do the same job.
+
+**With an anonymous class:**
+
+```java
+Calculator calculator = new Calculator() {
     @Override
-    public int calculate(int a, int b) {
+    public int add(int a, int b) {
         return a + b;
     }
 };
-\`\`\`
+```
 
-The same implementation with a lambda is shorter:
+**With a lambda:**
 
-\`\`\`java
-Calculator addition = (a, b) -> a + b;
-\`\`\`
+```java
+Calculator calculator = (a, b) -> a + b;
+```
 
-**Why use a lambda?** It removes extra code when you only need to implement one method.
+The lambda removes the extra code.
 
-## 4. Expression Body — One Expression
+## 4. One More Example — Check a Number
 
-When the lambda has one expression, you do not need curly braces or an explicit return.
+```java
+number -> number > 0
+```
 
-\`\`\`java
-(a, b) -> a + b
-number -> number % 2 == 0
-\`\`\`
+This takes a number and checks whether it is greater than zero.
 
-- The result is returned automatically when the target method has a return type.
-- Parentheses around one parameter are optional: number -> ...
-- Parentheses are used for zero or multiple parameters: () -> ... and (a, b) -> ....
+The result is either `true` or `false`.
 
-## 5. Block Body — Multiple Statements
+## 5. When Do We Use Lambdas?
 
-When the lambda contains multiple statements, use curly braces.
+You will often see lambdas when a Java method expects a functional interface.
 
-If the target method returns a value, write return explicitly.
+For example, `removeIf()` removes items from a collection when the condition is true:
 
-\`\`\`java
-number -> {
-    System.out.println("Checking number...");
-    return number % 2 == 0;
-}
-\`\`\`
+```java
+accounts.removeIf(account -> account.isBlocked());
+```
 
-Every possible path in a block body must return a value when the method requires one.
+Read it like this:
 
-## 6. Lambda with a void Method
-
-If the functional interface method returns void, the lambda does not need to return a value.
-
-\`\`\`java
-@FunctionalInterface
-interface Greeter {
-    void greet(String name);
-}
-
-Greeter greeter = name -> {
-    System.out.println("Hello, " + name);
-    System.out.println("Welcome!");
-};
-
-greeter.greet("Barham");
-\`\`\`
-
-## 7. A Real Java Example
-
-The removeIf() method removes items from a collection when the given condition returns true.
-
-\`\`\`java
-record Account(String owner, boolean blocked) {
-}
-
-accounts.removeIf(account -> account.blocked());
-\`\`\`
-
-For each account:
-- Java checks account.blocked().
-- If it returns true, the account is removed.
-- If it returns false, the account stays.
-
-This is a common pattern: a method expects a functional interface, and you pass a lambda to tell it what to do.
-
-## 8. Important Rules
-
-- **One abstract method:** A lambda can target a functional interface, not an ordinary interface with multiple abstract methods.
-- **Type is usually inferred:** Java can understand parameter types from the functional interface, so you usually do not need to write them.
-- **Correct return type:** The lambda must return a value compatible with the abstract method's return type.
-- **Effectively final variables:** A local variable used inside a lambda must not be reassigned after it is initialized.
-- **Keep it readable:** Use a lambda for a small, clear piece of behaviour. Do not make it unnecessarily complex.
+1. Java checks each account.
+2. If `isBlocked()` returns `true`, that account is removed.
+3. Otherwise, it stays.
 
 ## Remember
 
-- Lambda = a concise implementation of a functional interface's single abstract method.
-- The arrow separates parameters from the implementation.
-- One expression: no braces or explicit return.
-- Multiple statements: use braces; use return when a value is required.
-- A void method does not return a value.
-
-**Priority: MUST KNOW** — Lambdas are used throughout modern Java, especially with Collections and the Stream API.
+- A lambda provides the implementation of a functional interface's one abstract method.
+- `->` separates the input from the work.
+- Java can often understand the input types automatically.
+- Use lambdas for small, clear pieces of behaviour.
 
 **Available since:** Java 8.
+
+## Learn Later — More Lambda Syntax
+
+When you are comfortable with the basic form, learn these:
+
+- One expression: `number -> number > 0`
+- Two inputs: `(a, b) -> a + b`
+- No input: `() -> "Hello"`
+- Multiple statements: use `{ }` and write `return` when a value is required.
+
+There are also rules about local variables used inside lambdas. You can learn those when you meet them in real code.
