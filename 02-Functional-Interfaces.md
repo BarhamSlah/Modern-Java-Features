@@ -1,71 +1,91 @@
 # Functional Interfaces
 
-## What is a Functional Interface?
+<small>🔴 MUST KNOW</small>
 
-A **functional interface is an interface with exactly one abstract method**.
+## 1. What Is a Functional Interface?
 
-That one method gives Java a clear target for a lambda expression.
+A **functional interface is an interface that has exactly one abstract method**.
+
+That is the main rule. Remember it first.
 
 ```java
 @FunctionalInterface
-interface AccountRule {
-    boolean isAllowed(Account account);
+interface Greeting {
+    void sayHello();
 }
 ```
 
-The interface says: "Give me an Account, and I must get a boolean answer."
+This interface has one abstract method:
 
-## Why is it useful?
+`sayHello()`
 
-Without functional interfaces, you often need to create a separate class or an anonymous class just to pass one small piece of behaviour.
+An abstract method is a method that has no body.
 
-A functional interface lets you pass that behaviour as a value using a lambda.
+## 2. Why Do We Need It?
 
-## Example — Check an account
+Sometimes we want to give a method a small instruction: what should it do?
+
+A functional interface gives Java a method that can receive that instruction.
+
+For example, the `Greeting` interface says that the instruction must provide the `sayHello()` method.
+
+## 3. A Simple Example Without a Lambda
+
+We can implement the interface with a class:
 
 ```java
-record Account(String owner, boolean blocked) {
+class FriendlyGreeting implements Greeting {
+    @Override
+    public void sayHello() {
+        System.out.println("Hello!");
+    }
 }
-
-AccountRule rule = account -> !account.blocked();
-
-Account account = new Account("Barham", false);
-
-System.out.println(rule.isAllowed(account)); // true
 ```
 
-The lambda provides the implementation of `isAllowed()`.
-
-## Built-in functional interfaces you should know
-
-Java already provides common ones in `java.util.function`.
-
-| Interface | What it does | Example |
-|---|---|---|
-| `Predicate<T>` | Takes a value and returns true/false | Is this account blocked? |
-| `Function<T, R>` | Takes a value and returns another value | Convert Account to account name |
-| `Consumer<T>` | Takes a value and returns nothing | Print an account |
-| `Supplier<T>` | Takes no value and supplies a result | Create or provide a value |
-
-Example:
+Use it:
 
 ```java
-Predicate<Account> isBlocked = account -> account.blocked();
+Greeting greeting = new FriendlyGreeting();
+greeting.sayHello();
 ```
 
-## What does @FunctionalInterface do?
+The class provides the body of `sayHello()`.
 
-It tells the compiler that the interface is intended to have one abstract method. If you accidentally add another abstract method, the compiler reports an error.
+## 4. What Does @FunctionalInterface Mean?
 
-Default and static methods are allowed because they are not additional abstract methods.
+`@FunctionalInterface` tells Java that we intend this interface to have one abstract method.
+
+If we accidentally add a second abstract method, Java shows a compile-time error.
+
+It is not what makes the interface functional. The one-abstract-method rule does that. The annotation helps us protect the rule.
+
+## 5. How Is It Connected to Lambdas?
+
+Because the interface has only one abstract method, Java knows which method a lambda should implement.
+
+You will learn how to write that shorter form in the next topic: [Lambda Expressions](03-Lambda-Expressions.md).
+
+For now, remember this connection:
+
+- Functional interface = the interface with one abstract method.
+- Lambda = a short way to provide the method's implementation.
 
 ## Remember
 
-- One abstract method is the key rule.
-- A lambda can provide the implementation.
-- Learn `Predicate`, `Function`, `Consumer`, and `Supplier` first.
-- Do not create a custom interface when a standard Java interface already fits.
-
-**Priority: 🔴 MUST KNOW** — This is the foundation for understanding lambdas, streams, and many Java APIs.
+- A functional interface has exactly one abstract method.
+- `@FunctionalInterface` asks Java to check that rule.
+- A lambda can provide the implementation of that one method.
+- You do not need to create a custom functional interface every time; Java already provides common ones.
 
 **Available since:** Java 8.
+
+## Learn Later — Built-in Functional Interfaces
+
+Java provides common functional interfaces in `java.util.function`, including:
+
+- `Predicate<T>` — takes a value and answers true or false.
+- `Function<T, R>` — takes a value and returns another value.
+- `Consumer<T>` — takes a value and returns nothing.
+- `Supplier<T>` — provides a value without taking an input.
+
+You will meet these naturally when learning Lambdas and Streams. You do not need to memorize them all right now.
