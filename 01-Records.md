@@ -74,28 +74,31 @@ The record's components are final.
 
 ## 6. A Practical Example — A List of Students
 
+A record works normally with collections such as `ArrayList`.
+
 ```java
 import java.util.ArrayList;
-import java.util.Comparator;
 
-public record Student(String name, int stage, int mark) {
-}
+public class Main {
 
-ArrayList<Student> students = new ArrayList<>();
+    record Student(String name, int stage, int mark) {
+    }
 
-students.add(new Student("Barham", 2, 95));
-students.add(new Student("Balen", 1, 88));
-students.add(new Student("Ahmed", 2, 92));
+    public static void main(String[] args) {
+        ArrayList<Student> students = new ArrayList<>();
 
-// Sort students by stage
-students.sort(Comparator.comparingInt(Student::stage));
+        students.add(new Student("Barham", 2, 95));
+        students.add(new Student("Balen", 1, 88));
+        students.add(new Student("Ahmed", 2, 92));
 
-for (Student student : students) {
-    System.out.println(student.name() + " - " + student.stage());
+        for (Student student : students) {
+            System.out.println(student.name() + " - " + student.mark());
+        }
+    }
 }
 ```
 
-Here, the record stores each student's information. The list stores the Student objects.
+Each list item is a `Student` record. We use methods such as `student.name()` and `student.mark()` to read its data.
 
 ## 7. When Should I Use a Record?
 
