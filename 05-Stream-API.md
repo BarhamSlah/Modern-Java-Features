@@ -1,83 +1,84 @@
 # Stream API
 
-## What is the Stream API?
+<small>🔴 MUST KNOW</small>
 
-A **Stream lets you process data from a collection through a sequence of operations**.
+## 1. What Is the Stream API?
 
-You can filter items, transform them, sort them, and collect results without writing a loop for every step.
+A **Stream helps us process data from a collection**, such as an `ArrayList`.
 
-A Stream does not store the data. It processes data from a source such as a List.
+For example, imagine you have a list of students. You may want to:
 
-## Example — Find accounts with a minimum balance
+- Keep only students who passed.
+- Get only their names.
+- Count how many students passed.
 
-Assume:
+Streams let us describe these steps clearly.
+
+**Important:** A Stream does not store the data. It processes data from a source, such as a List.
+
+## 2. A Simple Example
+
+Assume we have this record and a list of students:
 
 ```java
-record Account(String owner, BigDecimal balance) {
+record Student(String name, int mark) {
 }
 ```
 
-Now find the owners whose balance is at least the minimum:
+Now get the names of students whose mark is at least 50:
 
 ```java
-List<String> owners = accounts.stream()
-        .filter(account -> account.balance().compareTo(minimum) >= 0)
-        .map(Account::owner)
+List<String> passedStudents = students.stream()
+        .filter(student -> student.mark() >= 50)
+        .map(Student::name)
         .toList();
 ```
 
-Read it from top to bottom:
+## 3. Understand It Step by Step
 
-1. `stream()` starts processing the list.
-2. `filter()` keeps accounts that match the condition.
-3. `map()` changes each remaining Account into its owner name.
-4. `toList()` creates the result list.
+Read the code from top to bottom:
 
-## How does a Stream pipeline work?
+1. `stream()` — starts processing the students list.
+2. `filter()` — keeps only students whose mark is 50 or more.
+3. `map()` — gets the name from each remaining student.
+4. `toList()` — puts those names into a new List.
 
-```text
-Collection
-    |
-  stream()
-    |
-  filter()     Intermediate operation
-    |
-  map()        Intermediate operation
-    |
-  toList()     Terminal operation
-    |
-  Result
-```
+The final result is a `List<String>` containing the names of students who passed.
 
-- **Intermediate operations** return another Stream. Examples: `filter()`, `map()`, `sorted()`.
-- **Terminal operations** finish the pipeline. Examples: `toList()`, `count()`, `forEach()`, `collect()`.
+## 4. The Three Methods to Know First
 
-Intermediate operations are lazy: processing normally starts when a terminal operation runs.
+- `filter()` — keeps items that match a condition.
+- `map()` — changes each item into another value.
+- `toList()` — creates a List from the results.
 
-## Stream vs a traditional loop
+These are a good starting point. You will meet more Stream methods later.
 
-| Traditional approach | Stream approach |
-|---|---|
-| You write the loop and conditions | You describe the processing steps |
-| Useful for complex step-by-step logic | Useful for clear data-processing pipelines |
-| You control each iteration | Stream operations control the iteration |
+## 5. Stream vs Loop
 
-Neither approach is always better. Use a loop when it makes the logic clearer.
+A normal loop is still useful. Streams are not always better.
 
-## Common mistakes
+- Use a **loop** when you need several steps or detailed control.
+- Use a **Stream** when you want to describe a clear sequence of data-processing steps.
 
-- A Stream is not a List. You cannot add elements to a Stream.
-- A Stream is normally used once. Do not try to reuse a pipeline after a terminal operation.
-- Avoid changing outside variables or other side effects inside `map()` and `filter()`.
-- Do not use Streams just to make a simple loop look advanced.
+Choose the version that is easier to understand.
 
 ## Remember
 
+- A Stream processes data from a collection.
 - `filter()` keeps matching items.
-- `map()` transforms each item.
-- A terminal operation produces the final result.
-- Streams do not automatically modify the original collection.
-
-**Priority: 🔴 MUST KNOW** — Stream pipelines are common in modern Java applications.
+- `map()` changes each item.
+- `toList()` creates the result list.
+- Streams do not automatically change the original collection.
 
 **Available since:** Java 8.
+
+## Learn Later — Stream Details
+
+When you are comfortable with the basic example, learn:
+
+- **Intermediate operations:** methods such as `filter()` and `map()` that prepare the next step.
+- **Terminal operations:** methods such as `toList()` and `count()` that finish the Stream.
+- **Lazy processing:** Stream work usually starts when a terminal operation is called.
+- Other useful methods, such as `sorted()`, `count()`, and `forEach()`.
+
+Do not try to memorize every Stream method.
