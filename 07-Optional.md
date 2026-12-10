@@ -1,70 +1,73 @@
 # Optional
 
-## What is Optional?
+<small>🔴 MUST KNOW</small>
 
-**Optional is a container that may contain a value or may be empty.**
+## 1. What Is Optional?
 
-It makes the possibility of a missing result clear in the method's return type.
+**Optional is an object that may contain a value, or it may be empty.**
 
-## Why is it useful?
+It is useful when a method may not find what you are looking for.
 
-Imagine searching for an account by its number. The account may exist, or it may not.
+## 2. Why Do We Need It?
 
-A method that returns `Account` can return `null`, but the caller must remember to check it.
+Imagine searching for an account by its number.
 
-A method that returns `Optional<Account>` makes the possibility of no result visible.
+- The account may exist.
+- The account may not exist.
 
-## Example — Find an account
+Without Optional, a method may return `null` when nothing is found. The caller must remember to check for `null`.
 
-```java
-Optional<Account> findAccount(String accountNumber) {
-    return accounts.stream()
-            .filter(account -> account.number().equals(accountNumber))
-            .findFirst();
-}
-```
+Optional makes it clear that the result may be empty.
 
-Use the result:
+## 3. Simple Example — Find an Account
+
+Imagine we have a list called `accounts`. We can search it like this:
 
 ```java
-Account account = findAccount("1001")
-        .orElseThrow(() ->
-                new IllegalArgumentException("Account not found"));
+Optional<Account> result = accounts.stream()
+        .filter(account -> account.number().equals("1001"))
+        .findFirst();
 ```
 
-If an account is found, you get it. Otherwise, an exception is thrown.
+The result is an `Optional<Account>` because the account may or may not be found.
 
-## Useful methods
+## 4. What If the Account Is Not Found?
 
-| Method | Meaning |
-|---|---|
-| `isPresent()` | Checks whether a value exists |
-| `ifPresent(...)` | Runs an action when a value exists |
-| `orElse(value)` | Uses a fallback value when empty |
-| `orElseGet(...)` | Creates the fallback only when empty |
-| `orElseThrow(...)` | Throws an exception when empty |
-| `map(...)` | Transforms the value if present |
+If we need an account and want an error when it is missing, we can use `orElseThrow()`:
 
-## orElse vs orElseGet
+```java
+Account account = result.orElseThrow(
+        () -> new IllegalArgumentException("Account not found")
+);
+```
 
-- `orElse(value)` evaluates the fallback value before the call.
-- `orElseGet(supplier)` calls the supplier only when the Optional is empty.
+- If the account exists, we get it.
+- If the Optional is empty, Java throws the exception.
 
-Use `orElseGet()` when creating the fallback is expensive or has side effects.
+## 5. Useful Methods to Know
 
-## Common mistakes
+- `isPresent()` — checks whether a value exists.
+- `ifPresent(...)` — runs code when a value exists.
+- `orElse(value)` — gives a fallback value when empty.
+- `orElseThrow(...)` — throws an exception when empty.
+- `map(...)` — changes the value when it exists.
 
-- Do not call `get()` without checking. It can throw when the Optional is empty.
-- Optional is mainly intended for return values.
-- Do not replace every nullable field or method parameter with Optional.
-- If a method returns a collection, an empty List is usually clearer than `Optional<List<...>>`.
+Start with `orElseThrow()` and `ifPresent()`. Learn the others when you need them.
 
 ## Remember
 
-- Optional represents a result that may be missing.
-- Prefer clear methods such as `orElseThrow()` or `ifPresent()`.
-- It helps callers handle missing values deliberately.
-
-**Priority: 🔴 MUST KNOW** — Useful for safe method results and repository lookups.
+- Optional may contain a value or be empty.
+- It is useful when a search may find nothing.
+- Use methods such as `orElseThrow()` to handle an empty result.
+- Do not call `get()` without first checking that a value exists.
 
 **Available since:** Java 8.
+
+## Learn Later — orElse vs orElseGet
+
+Both can provide a fallback value.
+
+- `orElse(value)` evaluates the fallback before the call.
+- `orElseGet(supplier)` creates the fallback only if the Optional is empty.
+
+This difference matters when creating the fallback takes extra work. You can learn it after the basic Optional methods.
