@@ -1,12 +1,21 @@
-# Sealed Classes
+# Sealed Classes and Interfaces
 
-## What is a Sealed Class or Interface?
+<small>🟡 SHOULD KNOW</small>
 
-A **sealed class or interface controls which types are allowed to extend or implement it**.
+## 1. What Is a Sealed Type?
 
-Normally, an interface can be implemented by any class. A sealed interface lets you list the permitted implementations.
+A **sealed class or interface controls which classes are allowed to extend or implement it**.
 
-## Example — Payment result
+Normally, many classes can implement an interface. A sealed interface lets us list the types that are allowed.
+
+## 2. Simple Example — Payment Result
+
+Imagine a payment can have only two possible results:
+
+- Payment succeeded.
+- Payment failed.
+
+We can represent those possibilities with a sealed interface:
 
 ```java
 sealed interface PaymentResult
@@ -22,44 +31,36 @@ record PaymentFailure(String reason)
 }
 ```
 
-Only the permitted types can directly implement `PaymentResult`.
+The `permits` part lists the types that are allowed to implement `PaymentResult`.
 
-Records are final, so they cannot be extended by another class.
+## 3. Why Is It Useful?
 
-## Why is it useful?
+It makes the allowed types clear in the code.
 
-Imagine a payment operation can produce only two result types:
+For example, if a payment can only succeed or fail, a sealed interface helps keep those possibilities controlled.
 
-- Payment succeeded.
-- Payment failed.
+## 4. Three Keywords You May See
 
-A sealed type documents and enforces those known possibilities. It can also help Java check whether a switch handles every permitted type.
+A permitted class normally chooses one of these:
 
-## The three choices for permitted subclasses
+- `final` — nobody can extend this class.
+- `sealed` — this class also controls which classes can extend it.
+- `non-sealed` — allows normal extension again.
 
-A permitted class must choose one of these:
+Records are already final, so they cannot be extended.
 
-| Keyword | Meaning |
-|---|---|
-| `final` | Cannot be extended further |
-| `sealed` | Allows only its own permitted types |
-| `non-sealed` | Opens the type for normal extension |
+You do not need to memorize all the rules immediately. First understand that sealed types limit which types are allowed.
 
-Records are implicitly final.
+## 5. When Should I Use It?
 
-## When should I use it?
+Use a sealed type when your application has a small, known set of possible types, such as payment results.
 
-Use sealed types when a domain has a small, known set of possibilities, such as payment results or a fixed group of commands.
-
-Do not use them for every interface. A normal interface is better when you want other parts of the application to add new implementations freely.
+Do not use it for every interface. A normal interface is better when you want other developers to add new implementations freely.
 
 ## Remember
 
-- Sealed types restrict inheritance.
+- Sealed types control inheritance.
 - `permits` lists the allowed direct subtypes.
-- The subtype must be `final`, `sealed`, or `non-sealed`.
-- Use it only when the restriction represents a real rule in your application.
-
-**Priority: 🟡 SHOULD KNOW** — Useful for clear domain models, but not needed in every backend project.
+- Use them when the list of possible types should be limited.
 
 **Available as a permanent feature since:** Java 17.
