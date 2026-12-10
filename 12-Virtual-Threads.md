@@ -1,70 +1,62 @@
 # Virtual Threads
 
-## What are Virtual Threads?
+<small>🟢 LEARN LATER — Concurrency</small>
 
-**Virtual threads are lightweight Java threads designed to make applications handle many waiting tasks more easily.**
+## 1. What Are Virtual Threads?
 
-A traditional platform thread uses an operating-system thread. A virtual thread is managed by the Java runtime and can be much cheaper to create for tasks that spend time waiting.
+**Virtual threads are lightweight threads that help Java handle many tasks that spend time waiting.**
 
-## Why are they useful?
+A backend often waits for things outside the CPU, such as:
 
-A backend often waits for work outside the CPU, such as:
+- A database response.
+- An HTTP response from another service.
+- Reading or writing a file.
 
-- A database query.
-- An HTTP request to another service.
-- Reading or writing data.
+Virtual threads make it cheaper to have many tasks waiting at the same time.
 
-With many waiting tasks, platform threads can become an expensive resource.
+## 2. Why Are They Useful?
 
-Virtual threads let you keep a straightforward, thread-per-task style while supporting many concurrent tasks.
+Imagine your application is handling many user requests.
 
-## Example
+Many requests may be waiting for a database or another service. Virtual threads can help handle this kind of workload without needing one expensive operating-system thread for every task.
+
+## 3. Simple Example
 
 ```java
 try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-
-    Future<String> profile =
-            executor.submit(() -> loadProfile(1001));
-
-    Future<String> balance =
-            executor.submit(() -> loadBalance(1001));
-
-    System.out.println(profile.get());
-    System.out.println(balance.get());
+    executor.submit(() -> loadAccount(1001));
+    executor.submit(() -> loadAccount(1002));
 }
 ```
 
-The two tasks can run concurrently. Each submitted task gets its own virtual thread.
+This creates a virtual thread for each submitted task.
 
-The methods `loadProfile()` and `loadBalance()` represent operations that may wait for external resources.
+The example assumes that `loadAccount()` is a method in your application.
 
-## Virtual Threads vs Platform Threads
+## 4. Virtual Threads vs Platform Threads
 
-| Platform threads | Virtual threads |
-|---|---|
-| Directly backed by OS threads | Managed by the Java runtime |
-| More expensive to create in large numbers | Lightweight to create in large numbers |
-| Useful for many kinds of work | Especially useful for tasks that spend time waiting |
+- **Platform thread:** uses an operating-system thread.
+- **Virtual thread:** is managed by the Java runtime and is much cheaper to create in large numbers.
 
-## Important: What virtual threads do NOT do
+The important point: virtual threads are especially useful for tasks that spend time waiting.
 
-- They do not make CPU-heavy calculations faster by themselves.
-- They do not make a database accept unlimited connections.
-- They do not remove the need to control access to limited resources.
+## 5. What Virtual Threads Do NOT Do
 
-For example, your application may still need a connection pool because the database has a limited number of connections.
+- They do not automatically make CPU-heavy calculations faster.
+- They do not give a database unlimited connections.
+- They do not remove the need to limit access to resources.
 
-## Should I use a thread pool for virtual threads?
-
-Usually, do not pool virtual threads to limit their number. Create a virtual thread per task, and use a separate limit such as a semaphore or connection pool when a resource must be protected.
+For example, your application may still need a database connection pool because the database has a limited number of connections.
 
 ## Remember
 
-- Virtual threads are lightweight threads for high-concurrency workloads.
-- They are most helpful when tasks spend time waiting.
-- They do not replace good database and resource limits.
-- Keep CPU-heavy work and resource limits in mind.
-
-**Priority: 🟢 LATER** — Important for modern backend development, but learn it after you understand basic concurrency.
+- Virtual threads are lightweight Java threads.
+- They are useful when many tasks spend time waiting.
+- They do not make every kind of work faster.
+- Learn them after you understand basic concurrency.
 
 **Available as a permanent feature since:** Java 21.
+
+## Learn Later
+
+When you study concurrency, learn how virtual threads work with executors, database connections, and other limited resources. You do not need those details now.
