@@ -1,17 +1,21 @@
 # Method References
 
-## What is a Method Reference?
+<small>🔴 MUST KNOW</small>
+
+## 1. What Is a Method Reference?
 
 A **method reference is a shorter way to write a lambda when the lambda only calls an existing method**.
 
-It reuses a method instead of writing another small expression.
+It uses a method that already exists instead of writing the method call again inside a lambda.
 
-## Example — Get account owner names
+## 2. Simple Example
+
+Imagine we have a list of accounts, and each account has an `owner()` method.
 
 Using a lambda:
 
 ```java
-List<String> owners = accounts.stream()
+accounts.stream()
         .map(account -> account.owner())
         .toList();
 ```
@@ -19,54 +23,58 @@ List<String> owners = accounts.stream()
 Using a method reference:
 
 ```java
-List<String> owners = accounts.stream()
+accounts.stream()
         .map(Account::owner)
         .toList();
 ```
 
-Both do the same thing. For each account, Java calls `owner()`.
+Both versions do the same thing: get the owner name from each account.
 
-## Main syntax
+## 3. What Does :: Mean?
+
+The double colon `::` is the method reference symbol.
+
+A common form is:
 
 ```java
 ClassName::methodName
 ```
 
-You may also see:
+Examples:
 
 ```java
-System.out::println
 Integer::parseInt
+System.out::println
+Account::owner
 ```
 
-## When should I use it?
+## 4. When Should I Use It?
 
-Use a method reference when it makes the code easier to read.
+Use a method reference when it makes the code shorter and still easy to understand.
 
-| Lambda | Method reference |
-|---|---|
-| `account -> account.owner()` | `Account::owner` |
-| `text -> Integer.parseInt(text)` | `Integer::parseInt` |
-| `value -> System.out.println(value)` | `System.out::println` |
+For example:
 
-## Important difference
+```java
+// Lambda
+name -> System.out.println(name)
 
-A method reference does not create a new method. It points to an existing method that matches the functional interface expected at that place.
+// Method reference
+System.out::println
+```
 
-Do not force a method reference when the lambda performs extra work:
+But do not force a method reference when the lambda does extra work:
 
 ```java
 account -> account.owner().toUpperCase()
 ```
 
-This is clearer as a lambda because it does more than one direct method call.
+The lambda is clearer here because it calls a method and then changes the result.
 
 ## Remember
 
-- Use `::` for a method reference.
+- `::` is the method reference symbol.
+- A method reference uses an existing method.
 - It is a shorter form of some lambdas, not a replacement for every lambda.
-- Choose the version that is easier to understand.
-
-**Priority: 🔴 MUST KNOW** — It makes Stream and collection code cleaner.
+- Choose the version that is easier to read.
 
 **Available since:** Java 8.
