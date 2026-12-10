@@ -1,14 +1,18 @@
 # Pattern Matching
 
-## What is Pattern Matching?
+<small>🟡 SHOULD KNOW</small>
 
-**Pattern matching lets Java check an object's type and give you a variable of that type in the same step.**
+## 1. What Is Pattern Matching?
 
-It removes a common pattern: checking with `instanceof`, then casting manually.
+**Pattern matching lets Java check an object's type and create a variable of that type in the same step.**
 
-## Example — Check a value's type
+It can save us from writing a separate type check and cast.
 
-Traditional style:
+## 2. Simple Example
+
+Imagine we have a variable called `value`. We want to check whether it contains a String.
+
+**Traditional way:**
 
 ```java
 if (value instanceof String) {
@@ -17,7 +21,9 @@ if (value instanceof String) {
 }
 ```
 
-Modern style:
+First, we check the type. Then, we convert the value to a String.
+
+**Modern way:**
 
 ```java
 if (value instanceof String text) {
@@ -25,11 +31,15 @@ if (value instanceof String text) {
 }
 ```
 
-Java checks whether `value` is a String. When it is, you can use the new variable `text` inside the matching block.
+Now Java checks whether `value` is a String and gives us the variable `text` to use inside the block.
 
-## Pattern matching in switch
+## 3. Why Is It Useful?
 
-Java can also match types inside a switch:
+It removes the separate cast and makes this kind of code shorter and easier to read.
+
+## 4. Another Form — Pattern Matching in switch
+
+Java can also check different types inside a switch:
 
 ```java
 static String describe(Object value) {
@@ -42,32 +52,20 @@ static String describe(Object value) {
 }
 ```
 
-Each case checks a type and gives you a variable of that type.
+This example chooses a result based on the value's type.
 
-## Why is it useful?
-
-It reduces repeated casting and makes type-based code easier to read.
-
-## When should I use it?
-
-- Use `instanceof` pattern matching when you check a type and then need to use that value.
-- Use pattern matching in switch when several types need different handling.
-- You do not need it when ordinary polymorphism gives a simpler design.
-
-## Important versions
-
-- Pattern matching for `instanceof` became permanent in Java 16.
-- Pattern matching for `switch` became permanent in Java 21.
-
-## Common mistake
-
-A type pattern does not mean that every object should be checked with `instanceof`. If you control the class design, an interface or polymorphic method may be cleaner than many type checks.
+You can learn this form after you understand the simpler `instanceof` example.
 
 ## Remember
 
-- It combines checking a type and declaring a usable variable.
-- It avoids manual casts in common cases.
-- Use it when type-based branching is genuinely needed.
+- Pattern matching can check a type and give you a variable in one step.
+- It can remove manual casting.
+- Start with `instanceof` pattern matching.
 
-**Priority: 🟡 SHOULD KNOW** — Learn the `instanceof` form first, then the switch form.
+**Available versions:**
+- `instanceof` pattern matching: Java 16.
+- Pattern matching in switch: Java 21.
 
+## Important Design Tip
+
+Do not use type checks everywhere. If different classes can do the same job through a shared interface or overridden method, normal polymorphism may be a better solution.
