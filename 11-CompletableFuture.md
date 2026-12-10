@@ -1,62 +1,73 @@
 # CompletableFuture
 
-## What is CompletableFuture?
+<small>🟢 LEARN LATER — Concurrency</small>
 
-A **CompletableFuture represents a result that may become available later**.
+## 1. What Is CompletableFuture?
 
-It lets you start work without waiting for the result immediately, then describe what should happen when the result is ready.
+A **CompletableFuture represents a result that may become available in the future**.
 
-## Example — Process an account name
+In simple words, the work may still be running now, and its result will be ready later.
+
+This is useful when an application starts work and does not want to wait at that exact moment.
+
+## 2. A Simple Example
+
+Imagine a method called `loadAccountName()` that loads an account name.
+
+```java
+CompletableFuture<String> result =
+        CompletableFuture.supplyAsync(() -> loadAccountName(1001));
+```
+
+This starts a task that will provide a String result later.
+
+The example assumes that `loadAccountName(1001)` is a method in your application.
+
+## 3. What Can We Do When the Result Is Ready?
+
+We can add another step:
 
 ```java
 CompletableFuture<String> result =
         CompletableFuture.supplyAsync(() -> loadAccountName(1001))
-                .thenApply(String::toUpperCase)
-                .exceptionally(error -> "Account unavailable");
+                .thenApply(String::toUpperCase);
 ```
 
-Read the steps:
+Read it like this:
 
-1. `supplyAsync()` starts a task that will provide a value.
-2. `thenApply()` transforms the value when it is ready.
-3. `exceptionally()` provides a fallback when the earlier work fails.
+1. `supplyAsync()` starts work that will return a value.
+2. `thenApply()` changes the result when it becomes available.
+3. `String::toUpperCase` changes the account name to uppercase.
 
-Here, `loadAccountName()` represents a method that loads an account name.
+## 4. Why Is It Useful?
 
-## Useful methods
+A backend may need information from different services. Some operations can happen independently.
 
-| Method | Purpose |
-|---|---|
-| `supplyAsync()` | Starts a task that returns a value |
-| `runAsync()` | Starts a task that returns no value |
-| `thenApply()` | Transforms a completed result |
-| `thenCompose()` | Starts another asynchronous operation using the result |
-| `thenCombine()` | Combines results from two independent futures |
-| `exceptionally()` | Handles a failure with a fallback result |
+CompletableFuture helps us coordinate work and handle results when they become ready.
 
-## Why is it useful?
+## 5. Important to Understand
 
-A backend may need to perform independent operations, such as loading information from different services. CompletableFuture provides a way to coordinate those results.
+CompletableFuture is **not itself a thread**. It represents the result and gives us methods to work with that result.
 
-## CompletableFuture is not the same as a thread
-
-CompletableFuture represents the future result and provides methods to coordinate work. The work itself runs using an executor.
-
-By default, some async methods use Java's common ForkJoinPool. For blocking tasks, think carefully about which executor should run the work.
-
-## Common mistakes
-
-- Do not call `get()` or `join()` immediately after starting work if your goal is to avoid waiting.
-- Do not assume every async method automatically makes an application faster.
-- Handle failures instead of silently losing them.
-- Do not use asynchronous code when a simple direct call is clearer.
+Also, asynchronous code does not automatically make every application faster. It adds complexity, so use it when there is a real reason.
 
 ## Remember
 
-- It represents a result that will be available later.
-- Chain dependent actions with methods such as `thenApply()` and `thenCompose()`.
-- Choose the executor carefully, especially for blocking operations.
-
-**Priority: 🟢 LATER** — Learn the basic idea now; deeper use becomes more useful when building backend services.
+- CompletableFuture represents a result that may be ready later.
+- `supplyAsync()` starts work that returns a value.
+- `thenApply()` changes the result when it is ready.
+- Learn this topic after you understand basic threads and concurrency.
 
 **Available since:** Java 8.
+
+## Learn Later — More Methods
+
+When you are ready, learn:
+
+- `runAsync()` — starts work that does not return a value.
+- `thenCompose()` — connects another asynchronous operation.
+- `thenCombine()` — combines two independent results.
+- `exceptionally()` — provides a way to handle a failure.
+- Executors — control where asynchronous tasks run.
+
+Do not try to learn all these methods at once.
