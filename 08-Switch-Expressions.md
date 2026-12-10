@@ -1,12 +1,16 @@
 # Switch Expressions
 
-## What is a Switch Expression?
+<small>🟡 SHOULD KNOW</small>
 
-A **switch expression returns a value**.
+## 1. What Is a Switch Expression?
 
-A traditional switch is commonly used to run statements. A switch expression lets you assign the selected result directly to a variable.
+A **switch expression is a switch that gives us a value**.
 
-## Example — Get a label for an account status
+A traditional switch usually runs statements. A switch expression lets us get a result directly and store it in a variable.
+
+## 2. Simple Example — Account Status
+
+Imagine we have this enum:
 
 ```java
 enum AccountStatus {
@@ -14,7 +18,7 @@ enum AccountStatus {
 }
 ```
 
-Modern switch expression:
+We want a message based on the account status:
 
 ```java
 String message = switch (status) {
@@ -24,11 +28,11 @@ String message = switch (status) {
 };
 ```
 
-The selected branch gives a value to `message`.
+The selected case gives its text to the `message` variable.
 
-## Traditional switch vs switch expression
+## 3. Switch Statement vs Switch Expression
 
-Traditional style:
+**Traditional switch statement:**
 
 ```java
 String message;
@@ -48,7 +52,7 @@ switch (status) {
 }
 ```
 
-Modern style:
+**Switch expression:**
 
 ```java
 String message = switch (status) {
@@ -58,36 +62,24 @@ String message = switch (status) {
 };
 ```
 
-The modern version is shorter and does not need `break`.
+The modern version is shorter. With arrow cases, you do not need `break`.
 
-## What if a case needs multiple statements?
+## 4. Why Is It Useful?
 
-Use a block and `yield` to return the value:
+It makes code shorter when we want to choose and return a value.
 
-```java
-String message = switch (status) {
-    case ACTIVE -> {
-        System.out.println("Checking account");
-        yield "Account is active";
-    }
-    case BLOCKED -> "Account is blocked";
-    case CLOSED -> "Account is closed";
-};
-```
-
-## Why is it useful?
-
-It reduces repeated assignments and prevents accidental fall-through between arrow cases.
-
-When switching over an enum, Java can check that all enum values are handled. This helps you notice when a new status is added.
+When switching over an enum, Java can also check that all enum values are covered.
 
 ## Remember
 
-- A switch expression returns a value.
+- A switch expression gives you a value.
 - Use `->` for the modern case style.
-- Use `yield` when a case block must return a value.
 - You do not need `break` with arrow cases.
 
-**Priority: 🟡 SHOULD KNOW** — It makes everyday Java code cleaner.
-
 **Available as a permanent feature since:** Java 14.
+
+## Learn Later — yield
+
+If one case needs several statements before returning a value, use a block and `yield`.
+
+You do not need this for the simple examples above. Learn it when you meet a switch case that needs multiple steps.
