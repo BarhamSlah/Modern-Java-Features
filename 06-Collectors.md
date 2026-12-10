@@ -1,16 +1,23 @@
 # Collectors
 
-## What are Collectors?
+<small>🟡 SHOULD KNOW</small>
 
-**Collectors are ready-made tools for gathering Stream results into useful forms.**
+## 1. What Are Collectors?
 
-For example, you can group accounts, count items, join names, or build a Map.
+**Collectors help us put Stream results into a useful form.**
 
-You usually meet Collectors with the Stream method `collect()`.
+For example, after processing accounts, we may want to:
 
-## Example — Group accounts by status
+- Group accounts by status.
+- Count accounts.
+- Join names into one String.
+- Create a Map.
 
-Assume:
+Collectors are usually used with the Stream method `collect()`.
+
+## 2. Example — Group Accounts by Status
+
+Imagine each account has a status:
 
 ```java
 enum AccountStatus {
@@ -21,7 +28,7 @@ record Account(String owner, AccountStatus status) {
 }
 ```
 
-Group the accounts by their status:
+We can group accounts by their status:
 
 ```java
 Map<AccountStatus, List<Account>> accountsByStatus =
@@ -29,28 +36,19 @@ Map<AccountStatus, List<Account>> accountsByStatus =
                 .collect(Collectors.groupingBy(Account::status));
 ```
 
-The result is a Map:
+Understand the result:
 
-- `ACTIVE` points to a list of active accounts.
-- `BLOCKED` points to a list of blocked accounts.
-- `CLOSED` points to a list of closed accounts.
+- The `ACTIVE` key has a list of active accounts.
+- The `BLOCKED` key has a list of blocked accounts.
+- The `CLOSED` key has a list of closed accounts.
 
-## Useful Collectors
+So, `groupingBy()` puts items into groups based on a value.
 
-| Collector | Purpose |
-|---|---|
-| `groupingBy()` | Groups items by a value |
-| `counting()` | Counts items |
-| `joining()` | Joins text values into one String |
-| `toSet()` | Collects items into a Set |
-| `toMap()` | Builds a Map |
-| `partitioningBy()` | Splits items into true and false groups |
-
-## Do I always need Collectors?
+## 3. Do I Always Need Collectors?
 
 No.
 
-For a simple result list, this is often enough:
+If you only want a List, you can often use `toList()`:
 
 ```java
 List<String> owners = accounts.stream()
@@ -58,18 +56,30 @@ List<String> owners = accounts.stream()
         .toList();
 ```
 
-Use `collect(Collectors...)` when you need a specific result such as grouping or counting.
+Use Collectors when you need a result such as grouping, counting, or building a Map.
 
-## Common mistake
+## 4. Useful Collectors to Recognize
 
-`Collectors.toMap()` needs a unique key unless you provide a rule for handling duplicate keys. If two accounts produce the same key, the simple version can throw an exception.
+- `groupingBy()` — groups items by a value.
+- `counting()` — counts items.
+- `joining()` — joins text values into one String.
+- `toSet()` — collects items into a Set.
+- `toMap()` — builds a Map.
+- `partitioningBy()` — splits items into two groups based on true or false.
+
+You do not need to memorize all of them now. Start with `groupingBy()`.
 
 ## Remember
 
-- `collect()` is a terminal Stream operation.
-- Collectors help create Lists, Sets, Maps, groups, and summaries.
-- Use `toList()` for a simple list; use Collectors for more specific results.
-
-**Priority: 🟡 SHOULD KNOW** — Very useful for reporting and data transformation, but learn the common collectors first.
+- Collectors help create useful results from Streams.
+- `collect()` is used with a Collector.
+- Use `toList()` for a simple List result.
+- Use `groupingBy()` when you need groups.
 
 **Available since:** Java 8.
+
+## Learn Later — Duplicate Map Keys
+
+When using `toMap()`, two items may produce the same key. The simple version cannot decide which value to keep, so it can throw an exception.
+
+When you reach this situation, learn the version of `toMap()` that accepts a rule for duplicate keys.
